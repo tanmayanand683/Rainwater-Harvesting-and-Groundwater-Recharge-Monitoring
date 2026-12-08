@@ -1,7 +1,8 @@
 package rwh.dao;
 
-import rwh.model.MonthlySummary;
 import java.util.List;
+
+import rwh.model.MonthlySummary;
 
 /** SQL-backed reporting: the database performs joins and aggregation. */
 public class ReportDAO {
@@ -9,7 +10,7 @@ public class ReportDAO {
         return JdbcHelper.query("""
                 SELECT b.name, COALESCE(m.rainfall_mm, 0) AS rainfall_mm,
                        COALESCE(m.harvested, 0) AS harvested,
-                       COALESCE(m.stored, 0) AS stored,
+                       COALESCE(m.`stored`, 0) AS `stored`,
                        COALESCE(m.litres_used, 0) AS litres_used,
                        COALESCE(m.overflow, 0) AS overflow,
                        COALESCE(100.0 * t.current_level / NULLIF(t.capacity, 0), 0) AS utilization

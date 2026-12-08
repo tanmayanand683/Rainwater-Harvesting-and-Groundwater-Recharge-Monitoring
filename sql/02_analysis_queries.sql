@@ -22,8 +22,8 @@ HAVING SUM(u.litres) > (
 
 -- 4. View + join: monthly water balance and storage efficiency.
 SELECT b.name, m.report_year, m.report_month, m.rainfall_mm, m.harvested,
-       m.stored, m.litres_used, m.overflow,
-       ROUND(100 * m.stored / NULLIF(m.harvested, 0), 2) AS storage_efficiency_percent
+       m.`stored`, m.litres_used, m.overflow,
+       ROUND(100 * m.`stored` / NULLIF(m.harvested, 0), 2) AS storage_efficiency_percent
 FROM monthly_water_summary m JOIN building b ON m.building_id = b.id
 ORDER BY m.report_year DESC, m.report_month DESC, b.name;
 

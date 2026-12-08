@@ -1,10 +1,10 @@
 package rwh.dao;
 
-import rwh.model.RainfallRecord;
-
+import java.sql.Connection;
 import java.sql.Date;
 import java.util.List;
-import java.sql.Connection;
+
+import rwh.model.RainfallRecord;
 
 public class RainfallDAO implements DAO<RainfallRecord> {
     private static final JdbcHelper.RowMapper<RainfallRecord> MAPPER = rs -> new RainfallRecord(

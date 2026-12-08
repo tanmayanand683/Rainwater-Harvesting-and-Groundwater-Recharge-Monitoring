@@ -1,7 +1,5 @@
 package rwh.util;
 
-import rwh.exception.DataAccessException;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -9,6 +7,8 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+
+import rwh.exception.DataAccessException;
 
 /** Opens MySQL JDBC connections and creates tables/views on first launch. */
 public final class DBConnection {

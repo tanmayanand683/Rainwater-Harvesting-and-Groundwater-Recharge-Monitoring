@@ -22,6 +22,7 @@ public class MainApp extends Application {
         try {
             DBConnection.init();
         } catch (DataAccessException e) {
+            e.printStackTrace();
             UiUtil.error(e.getMessage());
             return;
         }

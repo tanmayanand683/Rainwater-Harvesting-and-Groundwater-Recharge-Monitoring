@@ -1,10 +1,10 @@
 package rwh.dao;
 
-import rwh.model.HarvestLog;
-
+import java.sql.Connection;
 import java.sql.Date;
 import java.util.List;
-import java.sql.Connection;
+
+import rwh.model.HarvestLog;
 
 public class HarvestLogDAO implements DAO<HarvestLog> {
     private static final JdbcHelper.RowMapper<HarvestLog> MAPPER = rs -> new HarvestLog(
@@ -14,13 +14,13 @@ public class HarvestLogDAO implements DAO<HarvestLog> {
     @Override
     public int insert(HarvestLog h) {
         return JdbcHelper.insert(
-                "INSERT INTO harvest_log(building_id, log_date, harvested, stored, overflow) VALUES(?,?,?,?,?)",
+                "INSERT INTO harvest_log(building_id, log_date, harvested, `stored`, overflow) VALUES(?,?,?,?,?)",
                 h.buildingId(), Date.valueOf(h.date()), h.harvestedL(), h.storedL(), h.overflowL());
     }
 
     public int insert(Connection c, HarvestLog h) {
         return JdbcHelper.insert(c, 
-                "INSERT INTO harvest_log(building_id, log_date, harvested, stored, overflow) VALUES(?,?,?,?,?)",
+                "INSERT INTO harvest_log(building_id, log_date, harvested, `stored`, overflow) VALUES(?,?,?,?,?)",
                 h.buildingId(), Date.valueOf(h.date()), h.harvestedL(), h.storedL(), h.overflowL());
     }
 
