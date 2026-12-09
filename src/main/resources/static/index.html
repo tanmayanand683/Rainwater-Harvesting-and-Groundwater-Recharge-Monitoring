@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rainwater Harvesting System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main class="window">
+  <header><h1>Rainwater Harvesting &amp; Groundwater Recharge Monitor</h1><div class="actions"><button id="refresh" type="button">Refresh</button><button id="sample" type="button">Load sample data</button></div></header>
+  <nav class="tabs" role="tablist" aria-label="Application sections">
+    <button id="tab-buildings" role="tab" aria-selected="true" aria-controls="buildings" data-tab="buildings">Buildings</button>
+    <button id="tab-rainfall" role="tab" aria-selected="false" aria-controls="rainfall" data-tab="rainfall">Rainfall</button>
+    <button id="tab-tanks" role="tab" aria-selected="false" aria-controls="tanks" data-tab="tanks">Storage Tank</button>
+    <button id="tab-usage" role="tab" aria-selected="false" aria-controls="usage" data-tab="usage">Usage</button>
+    <button id="tab-reports" role="tab" aria-selected="false" aria-controls="reports" data-tab="reports">Reports</button>
+  </nav>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <section id="buildings" class="panel" role="tabpanel" aria-labelledby="tab-buildings">
+    <h2>Register a building and its rooftop catchment</h2>
+    <form id="building-form" class="form-row">
+      <input id="building-name" placeholder="Building name" aria-label="Building name" maxlength="120" required>
+      <input id="roof-area" type="number" min="0" step="any" placeholder="Roof area (m²)" aria-label="Roof area (m²)" required>
+      <select id="roof-type" aria-label="Roof type"><option>Concrete</option><option>Metal</option><option>Tile</option></select>
+      <button type="submit">Register building</button><button type="button" id="delete-building" disabled>Delete selected</button>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Roof area (m²)</th><th>Roof type</th><th>Runoff coefficient</th></tr></thead><tbody id="building-rows"></tbody></table></div>
+  </section>
+  <section id="rainfall" class="panel" role="tabpanel" aria-labelledby="tab-rainfall" hidden>
+    <h2>Record rainfall measurements</h2>
+    <form id="rainfall-form" class="form-row">
+      <select id="rain-building" class="building-select" aria-label="Building" required></select>
+      <input id="rain-date" type="date" aria-label="Rainfall date" required>
+      <input id="rain-mm" type="number" min="0" max="1000" step="any" placeholder="Rainfall (mm)" aria-label="Rainfall (mm)" required>
+      <button type="submit">Record rainfall</button>
+    </form>
+    <p id="estimate">Estimated harvest: -</p>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Building</th><th>Rainfall (mm)</th><th>Potential harvest (L)</th></tr></thead><tbody id="rainfall-rows"></tbody></table></div>
+  </section>
+  <section id="tanks" class="panel" role="tabpanel" aria-labelledby="tab-tanks" hidden>
+    <h2>Maintain storage tank capacity and water levels</h2>
+    <form id="tank-form" class="form-row">
+      <select id="tank-building" class="building-select" aria-label="Building" required></select>
+      <input id="tank-capacity" type="number" min="0" step="any" placeholder="Tank capacity (L)" aria-label="Tank capacity (L)" required>
+      <button type="submit">Create / update tank</button>
+    </form>
+    <progress id="tank-bar" value="0" max="100" aria-label="Tank utilization"></progress>
+    <p id="tank-level">Select a building to see its tank</p><p id="tank-status"></p><p id="tank-overflow"></p><hr>
+    <div class="table-wrap"><table><thead><tr><th>Building</th><th>Capacity (L)</th><th>Current level (L)</th><th>Free space (L)</th><th>Utilization</th></tr></thead><tbody id="tank-rows"></tbody></table></div>
+  </section>
+  <section id="usage" class="panel" role="tabpanel" aria-labelledby="tab-usage" hidden>
+    <h2>Record rainwater usage</h2>
+    <form id="usage-form" class="form-row">
+      <select id="usage-building" class="building-select" aria-label="Building" required></select>
+      <input id="usage-date" type="date" aria-label="Usage date" required>
+      <input id="usage-litres" type="number" min="0" step="any" placeholder="Litres used" aria-label="Litres used" required>
+      <input id="usage-purpose" list="purposes" value="Gardening" aria-label="Purpose" placeholder="Purpose" maxlength="120">
+      <datalist id="purposes"><option>Gardening</option><option>Flushing</option><option>Cleaning</option><option>Laundry</option><option>Drinking (treated)</option><option>Other</option></datalist>
+      <button type="submit">Record usage</button>
+    </form>
+    <p id="available"></p>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Building</th><th>Litres</th><th>Purpose</th></tr></thead><tbody id="usage-rows"></tbody></table></div>
+  </section>
+  <section id="reports" class="panel" role="tabpanel" aria-labelledby="tab-reports" hidden>
+    <h2>Monthly water harvesting report</h2>
+    <form id="report-form" class="form-row">
+      <label for="report-year">Year</label><select id="report-year"></select><label for="report-month">Month</label><select id="report-month"></select>
+      <button type="submit">Generate report</button><button type="button" id="export-csv" disabled>Export CSV</button><button type="button" id="export-txt" disabled>Export TXT</button>
+    </form>
+    <pre id="report-text" tabindex="0">Generate a report to view its results.</pre>
+    <div class="chart"><h3>Harvested vs used water (all buildings)</h3><svg id="year-chart" viewBox="0 0 960 270" role="img" aria-label="Yearly harvested and used water in litres"></svg><div class="legend"><span class="harvest-key"></span> Harvested <span class="used-key"></span> Used</div></div>
+  </section>
+  <footer><span id="connection">Connecting to backend…</span><span>Rainwater Harvesting System</span></footer>
+</main>
+</body>
+</html>
